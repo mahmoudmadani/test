@@ -1,0 +1,167 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * ============================================
+     * ⚙️ Helper Functions
+     * ============================================
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+    
+    function isNotBlocked(userId) {
+      // Allow access if the user document doesn't exist yet (e.g., during signup)
+      // or if the `disabled` field is not true.
+      return !exists(/databases/$(database)/documents/users/$(userId)) || get(/databases/$(database)/documents/users/$(userId)).data.disabled != true;
+    }
+
+    // 👨‍💻 Admin has universal read/write access to everything.
+    match /{document=**} {
+      allow read, write: if isSignedIn() && isAdmin();
+    }
+
+    /**
+     * ============================================
+     * 🤖 AI Assistant Access
+     * ============================================
+     */
+    match /{path=**}/listings/{propertyId} {
+      allow get, list: if true;
+    }
+
+    /**
+     * ============================================
+     * 💬 CHATS
+     * ============================================
+     */
+    match /chats/{chatId} {
+        // Only chat participants or an admin can read/write chat metadata
+        allow read, update, delete: if isSignedIn() && (request.auth.uid in resource.data.participantIds || isAdmin());
+        // A user can only create a chat if they are one of the participants
+        allow create: if isSignedIn() && isNotBlocked(request.auth.uid) && request.auth.uid in request.resource.data.participantIds;
+
+        match /messages/{messageId} {
+            // Only participants can list or read messages. Admins can also read.
+            allow get, list: if isSignedIn() && (request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participantIds || isAdmin());
+            // A user can only create a message if they are a participant and the sender
+            allow create: if isSignedIn() && isNotBlocked(request.auth.uid) 
+                        && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participantIds
+                        && request.resource.data.senderId == request.auth.uid;
+            allow update, delete: if false; // Messages are immutable
+        }
+    }
+
+
+    /**
+     * ============================================
+     * 🧍 USER PROFILES + SUBCOLLECTIONS
+     * ============================================
+     */
+    match /users/{userId} {
+      // Allow public read for any signed-in user that is not blocked.
+      allow get: if isSignedIn() && isNotBlocked(userId);
+      // Listing all users is restricted to admins.
+      allow list: if isSignedIn() && isAdmin();
+      // Allow user creation if the user is signed in and is the owner.
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.uid == userId;
+      // Allow update by owner or admin.
+      allow update: if isSignedIn() && (isOwner(userId) || isAdmin());
+      // Allow deletion by owner or admin.
+      allow delete: if isSignedIn() && (isOwner(userId) || isAdmin());
+
+      match /favorites/{propertyId} {
+        allow get, list, create, delete: if isSignedIn() && isOwner(userId) && isNotBlocked(userId);
+        allow update: if false;
+      }
+
+      match /ratings/{ratingId} {
+        allow get, list: if false;
+        allow create: if isSignedIn()
+          && request.resource.data.ratedUser == userId
+          && request.auth.uid != userId;
+        allow update, delete: if false;
+      }
+    }
+
+    /**
+     * ============================================
+     * 🏠 PROPERTIES
+     * ============================================
+     */
+    match /properties/{governorate}/listings/{propertyId} {
+      allow get, list: if resource.data.status == "approved"
+        || (isSignedIn() && (
+            resource.data.seller.uid == request.auth.uid
+            || isAdmin()
+          ));
+
+      allow create: if isSignedIn() && request.resource.data.seller.uid == request.auth.uid;
+      
+      allow update, delete: if isSignedIn() && (
+          isExistingOwner(resource.data.seller.uid)
+          || isAdmin()
+        );
+
+      // 📦 BOOKINGS
+      match /bookings/{bookingId} {
+        allow get: if isSignedIn() && (
+          get(/databases/$(database)/documents/properties/$(governorate)/listings/$(propertyId)).data.seller.uid == request.auth.uid
+          || resource.data.buyerId == request.auth.uid
+          || isAdmin()
+        );
+
+        // Allow any signed-in user to list bookings to see unavailable dates.
+        allow list: if isSignedIn();
+
+        allow create: if isSignedIn() && isNotBlocked(request.auth.uid)
+          && request.resource.data.buyerId == request.auth.uid;
+
+        allow update, delete: if isSignedIn() && (
+          get(/databases/$(database)/documents/properties/$(governorate)/listings/$(propertyId)).data.seller.uid == request.auth.uid
+          || isAdmin()
+        );
+      }
+    }
+    
+    match /properties/{governorate}/listings {
+        // Allow public to list approved properties.
+        allow list: if request.query.where[1][2] == "approved";
+        // Allow owner to list their properties regardless of status.
+        allow list: if isSignedIn() && request.query.where[0][2] == request.auth.uid;
+    }
+    
+     // Allow collection group query for 'bookings' by a specific user.
+     match /{path=**}/bookings/{bookingId} {
+      allow read: if isSignedIn() && (
+        (resource.data.buyerId == request.auth.uid && isNotBlocked(request.auth.uid)) || isAdmin()
+      );
+    }
+    
+    /**
+     * ============================================
+     * 💳 PAYMENTS
+     * ============================================
+     */
+     match /payments/{paymentId} {
+        allow create: if isSignedIn() && isNotBlocked(request.auth.uid) && request.resource.data.userId == request.auth.uid;
+        allow get: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+        allow list, update: if isSignedIn() && isAdmin();
+        allow delete: if false;
+     }
+  }
+}

@@ -1,0 +1,291 @@
+
+
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Represents a user's profile in the system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user's unique ID from Firebase Auth." },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "role": { "type": "string", "enum": ["buyer", "seller", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "averageRating": { "type": "number", "description": "The user's average rating from 1 to 5." },
+        "ratingCount": { "type": "number", "description": "The total number of ratings the user has received." },
+        "disabled": { "type": "boolean" },
+        "lastNameChangedAt": { "type": "string", "format": "date-time", "description": "Timestamp of the last name change." },
+        "selectedAvatar": { "type": "string", "description": "The key of the selected avatar icon." }
+      },
+      "required": ["uid", "firstName", "lastName", "email", "role", "createdAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Represents a real estate property.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["Apartment", "House", "Villa", "Studio", "Room", "Office", "Shop", "Warehouse", "Commercial", "Chalet", "Hotel", "Farm", "Land", "Plot", "Building", "Floor"] },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number", "description": "The previous price if the current price is a discount." },
+        "currency": { "type": "string", "enum": ["ILS", "USD"] },
+        "city": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "sold", "archived"] },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "bedrooms": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "area": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "featuredUntil": { "type": "string", "format": "date-time" },
+        "for": { "type": "string", "enum": ["Sale", "Rent"] },
+        "rentalPeriod": { "type": "string", "enum": ["Daily", "Weekly", "Monthly", "Semi-Annually", "Yearly"], "description": "Specifies the rental period if the property is for rent." },
+        "seller": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "avatar": { "type": "string" },
+            "uid": { "type": "string" }
+          },
+          "required": ["name", "uid"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "constructionYear": { "type": "number" },
+        "finishingStatus": { "type": "string", "enum": ["Unfinished", "Semi-finished", "Finished", "Super Deluxe"] },
+        "floorNumber": { "type": "number" },
+        "elevator": { "type": "boolean" },
+        "parkingSpots": { "type": "number" },
+        "archivedAt": { "type": "string", "format": "date-time" },
+        "averageRating": { "type": "number", "description": "The average rating of the property from 1 to 5." },
+        "ratingCount": { "type": "number", "description": "The total number of ratings the property has received." }
+      },
+      "required": ["title", "type", "price", "city", "location", "for", "seller", "createdAt", "status"]
+    },
+    "Favorite": {
+        "title": "Favorite",
+        "description": "Represents a user's favorited property.",
+        "type": "object",
+        "properties": {
+            "propertyId": { "type": "string" },
+            "addedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["propertyId", "addedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Represents a rental booking for a property.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string", "description": "The ID of the user who made the booking." },
+        "buyerName": { "type": "string", "description": "The name of the user who made the booking." },
+        "buyerAvatar": { "type": "string", "format": "uri", "description": "The avatar URL of the user who made the booking." },
+        "buyerPhone": { "type": "string", "description": "The phone number of the user who made the booking." },
+        "idNumber": { "type": "string", "description": "The ID or Passport number of the buyer." },
+        "birthDate": { "type": "string", "format": "date", "description": "The birth date of the buyer." },
+        "propertyId": { "type": "string", "description": "The ID of the property being booked." },
+        "governorate": { "type": "string" },
+        "propertyTitle": { "type": "string" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "totalPrice": { "type": "number" },
+        "guests": { "type": "number", "description": "Number of guests for the booking." },
+        "notes": { "type": "string", "description": "Special requests or notes from the buyer." },
+        "status": { "type": "string", "enum": ["pending", "approved", "cancelled", "completed", "cancellation-requested"], "description": "The current status of the booking." },
+        "cancellationReason": { "type": "string", "description": "Reason provided by seller for cancellation request." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "buyerName", "buyerPhone", "idNumber", "birthDate", "propertyId", "governorate", "startDate", "endDate", "totalPrice", "guests", "status", "createdAt"]
+    },
+    "Rating": {
+        "title": "Rating",
+        "description": "Represents a rating given to a property by a user after a completed booking.",
+        "type": "object",
+        "properties": {
+            "rating": { "type": "number", "description": "A rating from 1 to 5." },
+            "comment": { "type": "string" },
+            "userId": { "type": "string", "description": "The UID of the user who gave the rating." },
+            "propertyId": { "type": "string" },
+            "bookingId": { "type": "string", "description": "The ID of the booking this rating is for." },
+            "governorate": { "type": "string", "description": "The governorate of the property." },
+            "createdAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["rating", "userId", "propertyId", "bookingId", "governorate", "createdAt"]
+    },
+    "Payment": {
+        "title": "Payment",
+        "description": "Represents a payment transaction for a booking.",
+        "type": "object",
+        "properties": {
+          "userId": { "type": "string" },
+          "bookingId": { "type": "string" },
+          "propertyId": { "type": "string" },
+          "governorate": { "type": "string" },
+          "amount": { "type": "number" },
+          "currency": {"type": "string"},
+          "method": { "type": "string", "enum": ["PalPay", "Jawwal Pay", "Bank Transfer"] },
+          "transactionCode": { "type": "string" },
+          "status": { "type": "string", "enum": ["pending", "paid", "failed", "refund"] },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "propertyTitle": {"type": "string"}
+        },
+        "required": ["userId", "bookingId", "amount", "currency", "method", "transactionCode", "status", "createdAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Represents a chat session between a buyer and a seller for a specific property.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string" },
+        "propertyTitle": { "type": "string" },
+        "propertyImage": { "type": "string", "format": "uri" },
+        "participantIds": { "type": "array", "items": { "type": "string" } },
+        "participants": {
+          "type": "object",
+          "additionalProperties": {
+             "$ref": "#/entities/UserProfile"
+          }
+        },
+        "lastMessage": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "senderId": { "type": "string" },
+            "timestamp": { "type": "string", "format": "date-time" }
+          }
+        },
+        "unreadCounts": {
+            "type": "object",
+            "description": "Keeps track of unread messages for each participant.",
+            "additionalProperties": { "type": "number" }
+        },
+        "hasViolation": { "type": "boolean", "description": "Flagged if the chat contains policy violations." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "participantIds", "participants", "unreadCounts", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Represents a single message within a chat.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "isRead": { "type": "boolean" }
+      },
+      "required": ["senderId", "text", "timestamp"]
+    },
+    "RentalMargins": {
+      "title": "Rental Margins",
+      "description": "Defines the percentage profit margin for different rental periods.",
+      "type": "object",
+      "properties": {
+        "hourly": { "type": "number", "description": "Profit margin for hourly rentals (Day Use)." },
+        "daily": { "type": "number", "description": "Profit margin for daily rentals." },
+        "weekly": { "type": "number", "description": "Profit margin for weekly rentals." },
+        "monthly": { "type": "number", "description": "Profit margin for monthly rentals." },
+        "semiAnnually": { "type": "number", "description": "Profit margin for semi-annual rentals." },
+        "yearly": { "type": "number", "description": "Profit margin for yearly rentals." }
+      },
+      "required": ["hourly", "daily", "weekly", "monthly", "semiAnnually", "yearly"]
+    },
+    "FeaturePricing": {
+        "title": "Feature Pricing",
+        "description": "Defines the pricing for featuring a property for different durations.",
+        "type": "object",
+        "properties": {
+            "priceFor1Day": { "type": "number", "description": "Price to feature a property for 1 day." },
+            "priceFor7Days": { "type": "number", "description": "Price to feature a property for 7 days." },
+            "priceFor30Days": { "type": "number", "description": "Price to feature a property for 30 days." }
+        },
+        "required": ["priceFor1Day", "priceFor7Days", "priceFor30Days"]
+    },
+    "FeatureRequest": {
+        "title": "Feature Request",
+        "description": "Represents a request to feature a property.",
+        "type": "object",
+        "properties": {
+            "propertyId": { "type": "string" },
+            "propertyTitle": { "type": "string" },
+            "governorate": { "type": "string" },
+            "userId": { "type": "string" },
+            "durationDays": { "type": "number" },
+            "calculatedPrice": { "type": "number" },
+            "currency": { "type": "string", "enum": ["USD", "ILS"] },
+            "paymentMethod": { "type": "string", "enum": ["PalPay", "Jawwal Pay", "Bank Transfer"] },
+            "transactionCode": { "type": "string" },
+            "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+            "rejectionReason": { "type": "string" },
+            "createdAt": { "type": "string", "format": "date-time" },
+            "processedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["propertyId", "governorate", "userId", "durationDays", "calculatedPrice", "currency", "paymentMethod", "transactionCode", "status", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": ["email"],
+    "customClaims": {
+        "admin": {
+            "type": "boolean"
+        }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores public profiles for all users."
+    },
+    "/users/{userId}/favorites/{propertyId}": {
+        "schema": { "$ref": "#/entities/Favorite"},
+        "description": "Subcollection storing a user's favorited properties."
+    },
+    "/properties/{governorate}/listings/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Stores all property listings, grouped by governorate."
+    },
+    "/properties/{governorate}/listings/{propertyId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Stores all bookings for a specific property."
+    },
+    "/properties/{governorate}/listings/{propertyId}/ratings/{ratingId}": {
+      "schema": { "$ref": "#/entities/Rating" },
+      "description": "Stores all ratings for a specific property."
+    },
+     "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Stores all payment transactions."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Stores metadata for each chat session."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Stores all messages for a specific chat."
+    },
+    "/settings/rentalMargins": {
+      "schema": { "$ref": "#/entities/RentalMargins" },
+      "description": "Stores the profit margins for different rental periods. This is a single document."
+    },
+    "/settings/featurePricing": {
+      "schema": { "$ref": "#/entities/FeaturePricing" },
+      "description": "Stores the pricing for featuring properties. This is a single document."
+    },
+    "/featureRequests/{requestId}": {
+        "schema": { "$ref": "#/entities/FeatureRequest" },
+        "description": "Stores requests from sellers to feature their properties."
+    }
+  }
+}

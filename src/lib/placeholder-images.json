@@ -1,0 +1,82 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-palestine",
+      "description": "A luxurious modern villa in Palestine combining traditional stone arches with contemporary design at sunset.",
+      "imageUrl": "https://i.ibb.co/6cFdxvKT/hero-background.png",
+      "imageHint": "luxury villa"
+    },
+    {
+      "id": "property-1",
+      "description": "Modern apartment building exterior in a city.",
+      "imageUrl": "https://images.unsplash.com/photo-1484154218962-a197022b5858?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhcGFydG1lbnR8ZW58MHx8fHwxNzYxMjk0MDMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern apartment"
+    },
+    {
+      "id": "property-2",
+      "description": "Traditional Palestinian house with a stone facade and arches.",
+      "imageUrl": "https://images.unsplash.com/photo-1518494679830-fdc524ada114?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdG9uZSUyMGhvdXNlfGVufDB8fHx8MTc2MTMxNzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stone house"
+    },
+    {
+      "id": "property-3",
+      "description": "A plot of land with olive trees.",
+      "imageUrl": "https://images.unsplash.com/photo-1614616999993-a3a232f6ce48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvbGl2ZSUyMGdyb3ZlfGVufDB8fHx8MTc2MTMxNzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "olive grove"
+    },
+    {
+      "id": "property-4",
+      "description": "A modern chalet with a swimming pool.",
+      "imageUrl": "https://images.unsplash.com/photo-1599737978875-d6957766b97b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwb29sc2lkZSUyMGNoYWxldHxlbnwwfHx8fDE3NjEzMTcyNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "poolside chalet"
+    },
+    {
+      "id": "property-5",
+      "description": "Luxury hotel exterior with a grand entrance.",
+      "imageUrl": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBob3RlbHxlbnwwfHx8fDE3NjEyNTE1OTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury hotel"
+    },
+    {
+      "id": "property-6",
+      "description": "Cozy apartment interior with a city view.",
+      "imageUrl": "https://images.unsplash.com/photo-1564078516393-cf04bd966897?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YXBhcnRtZW50JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzYxMjcxMDg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apartment interior"
+    },
+    {
+      "id": "property-7",
+      "description": "Spacious house with a beautiful garden.",
+      "imageUrl": "https://images.unsplash.com/photo-1598714805247-5dd440d87124?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3VzZSUyMGdhcmRlbnxlbnwwfHx8fDE3NjEzMTM1MjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "house garden"
+    },
+    {
+      "id": "property-8",
+      "description": "Vast agricultural land under a clear sky.",
+      "imageUrl": "https://images.unsplash.com/photo-1510844355160-2fb07bf9af75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmYXJtbGFuZHxlbnwwfHx8fDE3NjEzMTcyNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farmland"
+    },
+    {
+      "id": "property-9",
+      "description": "A welcoming hotel lobby.",
+      "imageUrl": "https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxob3RlbCUyMGxvYmJ5fGVufDB8fHx8MTc2MTI5NzcwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hotel lobby"
+    },
+    {
+      "id": "property-10",
+      "description": "A penthouse apartment with a large balcony.",
+      "imageUrl": "https://images.unsplash.com/photo-1712142369897-94a64b5bfe18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZW50aG91c2UlMjBiYWxjb255fGVufDB8fHx8MTc2MTMxNzI2Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "penthouse balcony"
+    },
+    {
+      "id": "property-11",
+      "description": "A rustic chalet in the mountains.",
+      "imageUrl": "https://images.unsplash.com/photo-1509973372076-d88f6f8ba1b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb3VudGFpbiUyMGNoYWxldHxlbnwwfHx8fDE3NjEyOTE1MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain chalet"
+    },
+    {
+      "id": "property-12",
+      "description": "A new house under construction.",
+      "imageUrl": "https://images.unsplash.com/photo-1621673610286-a6b5e788ab82?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxob3VzZSUyMGNvbnN0cnVjdGlvbnxlbnwwfHx8fDE3NjEzMTcyNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "house construction"
+    }
+  ]
+}

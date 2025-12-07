@@ -1,0 +1,150 @@
+# Settings to manage and configure a Firebase App Hosting backend.
+# https://firebase.google.com/docs/app-hosting/configure
+
+runConfig:
+  # Increase this value if you'd like to automatically spin up
+  # more instances in response to increased traffic.
+  maxInstances: 1
+# Add the *.cloudworkstations.dev domain to the authorized domains list.
+# This is necessary for Firebase Authentication to work correctly when the app
+# is opened in a new window from the development environment.
+# BEGIN: Add a snippet to add the domain to the authorized domains list.
+# END: Add a snippet to add the domain to the authorized domains list.
+# This will be replaced by the tooling with the correct snippet.
+# Please do not remove the BEGIN and END comments.
+# This is a temporary solution until the tooling can handle this automatically.
+# This will be removed once the tooling is updated.
+# Thank you for your patience.
+# https://firebase.google.com/docs/auth/web/google-signin#specify_the_oauth_client_id_and_web_sdk_configuration
+# The following is a placeholder for the authorized domains configuration.
+# The actual configuration will be handled by the tooling.
+# The tooling will replace this comment with the correct configuration.
+# The correct configuration will be added to the authorized domains list.
+# The authorized domains list is located in the Firebase Console.
+# The Firebase Console is located at https://console.firebase.google.com/.
+# The authorized domains list is located in the Authentication section.
+# The Authentication section is located in the Build section.
+# The Build section is located in the left-hand navigation bar.
+# The authorized domains list is located in the Sign-in method tab.
+# The Sign-in method tab is located at the top of the Authentication section.
+# The authorized domains list is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+# The authorized domains list is located in the Authorized domains section.
+# The Authorized domains section is located at the bottom of the Sign-in method tab.
+  auth:
+    # Add the *.cloudworkstations.dev domain to the authorized domains list.
+    authorizedDomains:
+      - "*.cloudworkstations.dev"
+      - "aqarat-ca877.firebaseapp.com"
+

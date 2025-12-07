@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 45 27% 96%;
+    --foreground: 30 3% 25%;
+    --card: 45 27% 100%;
+    --card-foreground: 30 3% 25%;
+    --popover: 45 27% 100%;
+    --popover-foreground: 30 3% 25%;
+    --primary: 81 25% 35%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 30 36% 90%;
+    --secondary-foreground: 30 3% 25%;
+    --muted: 30 36% 92%;
+    --muted-foreground: 30 3% 45%;
+    --accent: 30 36% 84%;
+    --accent-foreground: 30 3% 25%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 30% 88%;
+    --input: 30 30% 90%;
+    --ring: 81 25% 35%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 30 5% 12%;
+    --foreground: 45 27% 96%;
+    --card: 30 5% 15%;
+    --card-foreground: 45 27% 96%;
+    --popover: 30 5% 15%;
+    --popover-foreground: 45 27% 96%;
+    --primary: 81 25% 45%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 30 5% 20%;
+    --secondary-foreground: 45 27% 96%;
+    --muted: 30 5% 20%;
+    --muted-foreground: 45 27% 80%;
+    --accent: 30 20% 30%;
+    --accent-foreground: 45 27% 96%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 5% 25%;
+    --input: 30 5% 25%;
+    --ring: 81 25% 45%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'PT Sans', sans-serif;
+  }
+}
+
+/* Leaflet Routing Machine */
+.leaflet-routing-container {
+  @apply bg-background/80 backdrop-blur-sm text-foreground rounded-lg shadow-lg p-4;
+}
+
+.leaflet-routing-alt, .leaflet-routing-alt h2 {
+  @apply bg-card border-border;
+}
+
+.leaflet-routing-summary {
+    @apply text-foreground;
+}
+
+.leaflet-routing-instructions {
+    @apply text-muted-foreground;
+}
+
+.leaflet-routing-instruction:hover {
+    @apply bg-accent;
+}
+
+.leaflet-control-container .leaflet-routing-container-hide {
+  display: none;
+}
+
+/* Leaflet GeoSearch */
+.leaflet-control-geosearch *,
+.leaflet-control-geosearch *:before,
+.leaflet-control-geosearch *:after {
+  box-sizing: border-box;
+}
+
+.leaflet-control-geosearch .glass {
+  background-image: url('https://unpkg.com/leaflet-geosearch@4.0.0/dist/images/glass.svg');
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: none;
+  border-radius: inherit;
+}
+
+.leaflet-control-geosearch a.glass:hover {
+  background-color: hsl(var(--accent));
+}
+
+.leaflet-control-geosearch a.glass {
+  border-radius: 4px;
+}
+
+.leaflet-touch .leaflet-control-geosearch a.glass {
+  border-radius: 4px;
+}
+
+.leaflet-control-geosearch.bar {
+  position: relative;
+  display: block;
+  height: auto;
+  width: 400px;
+  max-width: calc(100% - 30px);
+  margin: 10px auto 0;
+  cursor: auto;
+}
+
+.leaflet-control-geosearch.bar form {
+  position: relative;
+  display: block;
+  border: 2px solid hsl(var(--border));
+  border-radius: 0.375rem;
+}
+
+.leaflet-control-geosearch.bar form input {
+  height: 2.5rem;
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 2.5rem;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  outline: none;
+}
+
+.leaflet-control-geosearch.bar form input:focus {
+  border-color: hsl(var(--ring));
+}
+
+.leaflet-control-geosearch.bar .btn-group {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  height: calc(100% - 8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.leaflet-control-geosearch.bar .btn-group button,
+.leaflet-control-geosearch.bar .btn-group a {
+  width: 2rem;
+  height: 2rem;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+
+.leaflet-control-geosearch.bar .btn-group .glass {
+  background-image: url('https://unpkg.com/leaflet-geosearch@4.0.0/dist/images/glass.svg');
+}
+
+.leaflet-control-geosearch.bar .btn-group .clear {
+  background-image: url('https://unpkg.com/leaflet-geosearch@4.0.0/dist/images/clear.svg');
+}
+
+.leaflet-control-geosearch.bar .btn-group a:hover,
+.leaflet-control-geosearch.bar .btn-group button:hover {
+  background-color: hsl(var(--accent));
+}
+
+.leaflet-control-geosearch .results.active {
+  padding: 0.5rem 0;
+  max-height: 50vh;
+  overflow-y: auto;
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-top: none;
+  border-radius: 0 0 0.375rem 0.375rem;
+}
+
+.leaflet-control-geosearch .results > * {
+  padding: 0.5rem 1rem;
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  text-align: left;
+  background-color: transparent;
+  color: hsl(var(--card-foreground));
+}
+
+.leaflet-control-geosearch .results > .active,
+.leaflet-control-geosearch .results > *:hover {
+  background-color: hsl(var(--accent));
+}
+
+.leaflet-control-geosearch .results.hidden {
+  display: none;
+}
+
+.leaflet-control-geosearch .results .not-found {
+  padding: 0.5rem 1rem;
+}
+
+/* RTL helpers: make common LTR-tailwind utilities behave correctly in RTL without changing markup.
+   These are small pragmatic overrides for frequently-used patterns (icons, text alignment, ml-auto, common spacing).
+   For a complete solution, consider adding a Tailwind RTL plugin or postcss-rtl transformation.
+*/
+
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+/* Flip directional icons when needed: add class `rtl-flip` to SVG/icons that should mirror in RTL */
+.rtl-flip {
+  transform-origin: center;
+}
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Reverse common text alignment utilities used in components */
+html[dir="rtl"] .text-left {
+  text-align: right !important;
+}
+html[dir="rtl"] .text-right {
+  text-align: left !important;
+}
+
+/* Reverse float utilities */
+html[dir="rtl"] .float-left {
+  float: right !important;
+}
+html[dir="rtl"] .float-right {
+  float: left !important;
+}
+
+/* Reverse ml-auto (used to push items to the end of a flex row) */
+html[dir="rtl"] [class~="ml-auto"] {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* Common small spacing flips (mr-2 -> ml-2 in RTL). Add more as you find needs. */
+html[dir="rtl"] [class~="mr-2"] {
+  margin-right: 0 !important;
+  margin-left: 0.5rem !important;
+}
+html[dir="rtl"] [class~="mr-4"] {
+  margin-right: 0 !important;
+  margin-left: 1rem !important;
+}
+
+/* Padding flips for frequently used sizes */
+html[dir="rtl"] [class~="pl-2"] {
+  padding-left: 0 !important;
+  padding-right: 0.5rem !important;
+}
+html[dir="rtl"] [class~="pr-2"] {
+  padding-right: 0 !important;
+  padding-left: 0.5rem !important;
+}
+html[dir="rtl"] [class~="pl-8"] {
+  padding-left: 0 !important;
+  padding-right: 2rem !important;
+}
+html[dir="rtl"] [class~="pr-8"] {
+  padding-right: 0 !important;
+  padding-left: 2rem !important;
+}
+
+/* Helpers to show/hide per-locale elements: add `rtl-only` or `ltr-only` on elements that should be language-specific */
+.rtl-only { display: none; }
+.ltr-only { display: none; }
+html[dir="rtl"] .rtl-only { display: initial; }
+html[dir="ltr"] .ltr-only { display: initial; }
+
+/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi4uLy4uL3NyYy9hcHAvZ2xvYmFscy5jc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEiLCJmaWxlIjoiZ2xvYmFscy5ydGwuY3NzIiwic291cmNlc0NvbnRlbnQiOlsiQGltcG9ydCB1cmwoJ2h0dHBzOi8vZm9udHMuZ29vZ2xlYXBpcy5jb20vY3NzMj9mYW1pbHk9UFQrU2FuczppdGFsLHdnaHRAMCw0MDA7MCw3MDA7MSw0MDA7MSw3MDAmZGlzcGxheT1zd2FwJyk7XG5cbkB0YWlsd2luZCBiYXNlO1xuQHRhaWx3aW5kIGNvbXBvbmVudHM7XG5AdGFpbHdpbmQgdXRpbGl0aWVzO1xuXG5ib2R5IHtcbiAgZm9udC1mYW1pbHk6IEFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWY7XG59XG5cbkBsYXllciBiYXNlIHtcbiAgOnJvb3Qge1xuICAgIC0tYmFja2dyb3VuZDogNDUgMjclIDk2JTtcbiAgICAtLWZvcmVncm91bmQ6IDMwIDMlIDI1JTtcbiAgICAtLWNhcmQ6IDQ1IDI3JSAxMDAlO1xuICAgIC0tY2FyZC1mb3JlZ3JvdW5kOiAzMCAzJSAyNSU7XG4gICAgLS1wb3BvdmVyOiA0NSAyNyUgMTAwJTtcbiAgICAtLXBvcG92ZXItZm9yZWdyb3VuZDogMzAgMyUgMjUlO1xuICAgIC0tcHJpbWFyeTogODEgMjUlIDM1JTtcbiAgICAtLXByaW1hcnktZm9yZWdyb3VuZDogMCAwJSA5OCU7XG4gICAgLS1zZWNvbmRhcnk6IDMwIDM2JSA5MCU7XG4gICAgLS1zZWNvbmRhcnktZm9yZWdyb3VuZDogMzAgMyUgMjUlO1xuICAgIC0tbXV0ZWQ6IDMwIDM2JSA5MiU7XG4gICAgLS1tdXRlZC1mb3JlZ3JvdW5kOiAzMCAzJSA0NSU7XG4gICAgLS1hY2NlbnQ6IDMwIDM2JSA4NCU7XG4gICAgLS1hY2NlbnQtZm9yZWdyb3VuZDogMzAgMyUgMjUlO1xuICAgIC0tZGVzdHJ1Y3RpdmU6IDAgODQuMiUgNjAuMiU7XG4gICAgLS1kZXN0cnVjdGl2ZS1mb3JlZ3JvdW5kOiAwIDAlIDk4JTtcbiAgICAtLWJvcmRlcjogMzAgMzAlIDg4JTtcbiAgICAtLWlucHV0OiAzMCAzMCUgOTAlO1xuICAgIC0tcmluZzogODEgMjUlIDM1JTtcbiAgICAtLWNoYXJ0LTE6IDEyIDc2JSA2MSU7XG4gICAgLS1jaGFydC0yOiAxNzMgNTglIDM5JTtcbiAgICAtLWNoYXJ0LTM6IDE5NyAzNyUgMjQlO1xuICAgIC0tY2hhcnQtNDogNDMgNzQlIDY2JTtcbiAgICAtLWNoYXJ0LTU6IDI3IDg3JSA2NyU7XG4gICAgLS1yYWRpdXM6IDAuNXJlbTtcbiAgfVxuICAuZGFyayB7XG4gICAgLS1iYWNrZ3JvdW5kOiAzMCA1JSAxMiU7XG4gICAgLS1mb3JlZ3JvdW5kOiA0NSAyNyUgOTYlO1xuICAgIC0tY2FyZDogMzAgNSUgMTUlO1xuICAgIC0tY2FyZC1mb3JlZ3JvdW5kOiA0NSAyNyUgOTYlO1xuICAgIC0tcG9wb3ZlcjogMzAgNSUgMTUlO1xuICAgIC0tcG9wb3Zlci1mb3JlZ3JvdW5kOiA0NSAyNyUgOTYlO1xuICAgIC0tcHJpbWFyeTogODEgMjUlIDQ1JTtcbiAgICAtLXByaW1hcnktZm9yZWdyb3VuZDogMCAwJSA5OCU7XG4gICAgLS1zZWNvbmRhcnk6IDMwIDUlIDIwJTtcbiAgICAtLXNlY29uZGFyeS1mb3JlZ3JvdW5kOiA0NSAyNyUgOTYlO1xuICAgIC0tbXV0ZWQ6IDMwIDUlIDIwJTtcbiAgICAtLW11dGVkLWZvcmVncm91bmQ6IDQ1IDI3JSA4MCU7XG4gICAgLS1hY2NlbnQ6IDMwIDIwJSAzMCU7XG4gICAgLS1hY2NlbnQtZm9yZWdyb3VuZDogNDUgMjclIDk2JTtcbiAgICAtLWRlc3RydWN0aXZlOiAwIDYyLjglIDMwLjYlO1xuICAgIC0tZGVzdHJ1Y3RpdmUtZm9yZWdyb3VuZDogMCAwJSA5OCU7XG4gICAgLS1ib3JkZXI6IDMwIDUlIDI1JTtcbiAgICAtLWlucHV0OiAzMCA1JSAyNSU7XG4gICAgLS1yaW5nOiA4MSAyNSUgNDUlO1xuICAgIC0tY2hhcnQtMTogMjIwIDcwJSA1MCU7XG4gICAgLS1jaGFydC0yOiAxNjAgNjAlIDQ1JTtcbiAgICAtLWNoYXJ0LTM6IDMwIDgwJSA1NSU7XG4gICAgLS1jaGFydC00OiAyODAgNjUlIDYwJTtcbiAgICAtLWNoYXJ0LTU6IDM0MCA3NSUgNTUlO1xuICB9XG59XG5cbkBsYXllciBiYXNlIHtcbiAgKiB7XG4gICAgQGFwcGx5IGJvcmRlci1ib3JkZXI7XG4gIH1cbiAgYm9keSB7XG4gICAgQGFwcGx5IGJnLWJhY2tncm91bmQgdGV4dC1mb3JlZ3JvdW5kO1xuICAgIGZvbnQtZmFtaWx5OiAnUFQgU2FucycsIHNhbnMtc2VyaWY7XG4gIH1cbn1cblxuLyogTGVhZmxldCBSb3V0aW5nIE1hY2hpbmUgKi9cbi5sZWFmbGV0LXJvdXRpbmctY29udGFpbmVyIHtcbiAgQGFwcGx5IGJnLWJhY2tncm91bmQvODAgYmFja2Ryb3AtYmx1ci1zbSB0ZXh0LWZvcmVncm91bmQgcm91bmRlZC1sZyBzaGFkb3ctbGcgcC00O1xufVxuXG4ubGVhZmxldC1yb3V0aW5nLWFsdCwgLmxlYWZsZXQtcm91dGluZy1hbHQgaDIge1xuICBAYXBwbHkgYmctY2FyZCBib3JkZXItYm9yZGVyO1xufVxuXG4ubGVhZmxldC1yb3V0aW5nLXN1bW1hcnkge1xuICAgIEBhcHBseSB0ZXh0LWZvcmVncm91bmQ7XG59XG5cbi5sZWFmbGV0LXJvdXRpbmctaW5zdHJ1Y3Rpb25zIHtcbiAgICBAYXBwbHkgdGV4dC1tdXRlZC1mb3JlZ3JvdW5kO1xufVxuXG4ubGVhZmxldC1yb3V0aW5nLWluc3RydWN0aW9uOmhvdmVyIHtcbiAgICBAYXBwbHkgYmctYWNjZW50O1xufVxuXG4ubGVhZmxldC1jb250cm9sLWNvbnRhaW5lciAubGVhZmxldC1yb3V0aW5nLWNvbnRhaW5lci1oaWRlIHtcbiAgZGlzcGxheTogbm9uZTtcbn1cblxuLyogTGVhZmxldCBHZW9TZWFyY2ggKi9cbi5sZWFmbGV0LWNvbnRyb2wtZ2Vvc2VhcmNoICosXG4ubGVhZmxldC1jb250cm9sLWdlb3NlYXJjaCAqOmJlZm9yZSxcbi5sZWFmbGV0LWNvbnRyb2wtZ2Vvc2VhcmNoICo6YWZ0ZXIge1xuICBib3gtc2l6aW5nOiBib3JkZXItYm94O1xufVxuXG4ubGVhZmxldC1jb250cm9sLWdlb3NlYXJjaCAuZ2xhc3Mge1xuICBiYWNrZ3JvdW5kLWltYWdlOiB1cmwoJ2h0dHBzOi8vdW5wa2cuY29tL2xlYWZsZXQtZ2Vvc2VhcmNoQDQuMC4wL2Rpc3QvaW1hZ2VzL2dsYXNzLnN2ZycpO1xuICBiYWNrZ3JvdW5kLXBvc2l0aW9uOiA1MCUgNTAlO1xuICBiYWNrZ3JvdW5kLXJlcGVhdDogbm8tcmVwZWF0O1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB0cmFuc3BhcmVudDtcbiAgd2lkdGg6IDEwMCU7XG4gIGhlaWdodDogMTAwJTtcbiAgZGlzcGxheTogYmxvY2s7XG4gIGJvcmRlcjogbm9uZTtcbiAgYm9yZGVyLXJhZGl1czogaW5oZXJpdDtcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2ggYS5nbGFzczpob3ZlciB7XG4gIGJhY2tncm91bmQtY29sb3I6IGhzbCh2YXIoLS1hY2NlbnQpKTtcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2ggYS5nbGFzcyB7XG4gIGJvcmRlci1yYWRpdXM6IDRweDtcbn1cblxuLmxlYWZsZXQtdG91Y2ggLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2ggYS5nbGFzcyB7XG4gIGJvcmRlci1yYWRpdXM6IDRweDtcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2guYmFyIHtcbiAgcG9zaXRpb246IHJlbGF0aXZlO1xuICBkaXNwbGF5OiBibG9jaztcbiAgaGVpZ2h0OiBhdXRvO1xuICB3aWR0aDogNDAwcHg7XG4gIG1heC13aWR0aDogY2FsYygxMDAlIC0gMzBweCk7XG4gIG1hcmdpbjogMTBweCBhdXRvIDA7XG4gIGN1cnNvcjogYXV0bztcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2guYmFyIGZvcm0ge1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gIGRpc3BsYXk6IGJsb2NrO1xuICBib3JkZXI6IDJweCBzb2xpZCBoc2wodmFyKC0tYm9yZGVyKSk7XG4gIGJvcmRlci1yYWRpdXM6IDAuMzc1cmVtO1xufVxuXG4ubGVhZmxldC1jb250cm9sLWdlb3NlYXJjaC5iYXIgZm9ybSBpbnB1dCB7XG4gIGhlaWdodDogMi41cmVtO1xuICB3aWR0aDogMTAwJTtcbiAgcGFkZGluZy1sZWZ0OiAxcmVtO1xuICBwYWRkaW5nLXJpZ2h0OiAyLjVyZW07XG4gIGJhY2tncm91bmQtY29sb3I6IGhzbCh2YXIoLS1iYWNrZ3JvdW5kKSk7XG4gIGNvbG9yOiBoc2wodmFyKC0tZm9yZWdyb3VuZCkpO1xuICBvdXRsaW5lOiBub25lO1xufVxuXG4ubGVhZmxldC1jb250cm9sLWdlb3NlYXJjaC5iYXIgZm9ybSBpbnB1dDpmb2N1cyB7XG4gIGJvcmRlci1jb2xvcjogaHNsKHZhcigtLXJpbmcpKTtcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2guYmFyIC5idG4tZ3JvdXAge1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIHRvcDogNHB4O1xuICByaWdodDogNHB4O1xuICBoZWlnaHQ6IGNhbGMoMTAwJSAtIDhweCk7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICBhbGlnbi1pdGVtczogY2VudGVyO1xufVxuXG4ubGVhZmxldC1jb250cm9sLWdlb3NlYXJjaC5iYXIgLmJ0bi1ncm91cCBidXR0b24sXG4ubGVhZmxldC1jb250cm9sLWdlb3NlYXJjaC5iYXIgLmJ0bi1ncm91cCBhIHtcbiAgd2lkdGg6IDJyZW07XG4gIGhlaWdodDogMnJlbTtcbiAgYmFja2dyb3VuZC1wb3NpdGlvbjogNTAlIDUwJTtcbiAgYmFja2dyb3VuZC1yZXBlYXQ6IG5vLXJlcGVhdDtcbiAgZGlzcGxheTogZmxleDtcbiAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gIGJhY2tncm91bmQtY29sb3I6IHRyYW5zcGFyZW50O1xuICBib3JkZXI6IG5vbmU7XG4gIGN1cnNvcjogcG9pbnRlcjtcbiAgYm9yZGVyLXJhZGl1czogMC4yNXJlbTtcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2guYmFyIC5idG4tZ3JvdXAgLmdsYXNzIHtcbiAgYmFja2dyb3VuZC1pbWFnZTogdXJsKCdodHRwczovL3VucGtnLmNvbS9sZWFmbGV0LWdlb3NlYXJjaEA0LjAuMC9kaXN0L2ltYWdlcy9nbGFzcy5zdmcnKTtcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2guYmFyIC5idG4tZ3JvdXAgLmNsZWFyIHtcbiAgYmFja2dyb3VuZC1pbWFnZTogdXJsKCdodHRwczovL3VucGtnLmNvbS9sZWFmbGV0LWdlb3NlYXJjaEA0LjAuMC9kaXN0L2ltYWdlcy9jbGVhci5zdmcnKTtcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2guYmFyIC5idG4tZ3JvdXAgYTpob3Zlcixcbi5sZWFmbGV0LWNvbnRyb2wtZ2Vvc2VhcmNoLmJhciAuYnRuLWdyb3VwIGJ1dHRvbjpob3ZlciB7XG4gIGJhY2tncm91bmQtY29sb3I6IGhzbCh2YXIoLS1hY2NlbnQpKTtcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2ggLnJlc3VsdHMuYWN0aXZlIHtcbiAgcGFkZGluZzogMC41cmVtIDA7XG4gIG1heC1oZWlnaHQ6IDUwdmg7XG4gIG92ZXJmbG93LXk6IGF1dG87XG4gIGJhY2tncm91bmQtY29sb3I6IGhzbCh2YXIoLS1jYXJkKSk7XG4gIGJvcmRlcjogMXB4IHNvbGlkIGhzbCh2YXIoLS1ib3JkZXIpKTtcbiAgYm9yZGVyLXRvcDogbm9uZTtcbiAgYm9yZGVyLXJhZGl1czogMCAwIDAuMzc1cmVtIDAuMzc1cmVtO1xufVxuXG4ubGVhZmxldC1jb250cm9sLWdlb3NlYXJjaCAucmVzdWx0cyA+ICoge1xuICBwYWRkaW5nOiAwLjVyZW0gMXJlbTtcbiAgd2lkdGg6IDEwMCU7XG4gIGN1cnNvcjogcG9pbnRlcjtcbiAgYm9yZGVyOiBub25lO1xuICB0ZXh0LWFsaWduOiBsZWZ0O1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB0cmFuc3BhcmVudDtcbiAgY29sb3I6IGhzbCh2YXIoLS1jYXJkLWZvcmVncm91bmQpKTtcbn1cblxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2ggLnJlc3VsdHMgPiAuYWN0aXZlLFxuLmxlYWZsZXQtY29udHJvbC1nZW9zZWFyY2ggLnJlc3VsdHMgPiAqOmhvdmVyIHtcbiAgYmFja2dyb3VuZC1jb2xvcjogaHNsKHZhcigtLWFjY2VudCkpO1xufVxuXG4ubGVhZmxldC1jb250cm9sLWdlb3NlYXJjaCAucmVzdWx0cy5oaWRkZW4ge1xuICBkaXNwbGF5OiBub25lO1xufVxuXG4ubGVhZmxldC1jb250cm9sLWdlb3NlYXJjaCAucmVzdWx0cyAubm90LWZvdW5kIHtcbiAgcGFkZGluZzogMC41cmVtIDFyZW07XG59XG5cbi8qIFJUTCBoZWxwZXJzOiBtYWtlIGNvbW1vbiBMVFItdGFpbHdpbmQgdXRpbGl0aWVzIGJlaGF2ZSBjb3JyZWN0bHkgaW4gUlRMIHdpdGhvdXQgY2hhbmdpbmcgbWFya3VwLlxuICAgVGhlc2UgYXJlIHNtYWxsIHByYWdtYXRpYyBvdmVycmlkZXMgZm9yIGZyZXF1ZW50bHktdXNlZCBwYXR0ZXJucyAoaWNvbnMsIHRleHQgYWxpZ25tZW50LCBtbC1hdXRvLCBjb21tb24gc3BhY2luZykuXG4gICBGb3IgYSBjb21wbGV0ZSBzb2x1dGlvbiwgY29uc2lkZXIgYWRkaW5nIGEgVGFpbHdpbmQgUlRMIHBsdWdpbiBvciBwb3N0Y3NzLXJ0bCB0cmFuc2Zvcm1hdGlvbi5cbiovXG5cbmh0bWxbZGlyPVwicnRsXCJdIHtcbiAgZGlyZWN0aW9uOiBydGw7XG59XG5cbi8qIEZsaXAgZGlyZWN0aW9uYWwgaWNvbnMgd2hlbiBuZWVkZWQ6IGFkZCBjbGFzcyBgcnRsLWZsaXBgIHRvIFNWRy9pY29ucyB0aGF0IHNob3VsZCBtaXJyb3IgaW4gUlRMICovXG4ucnRsLWZsaXAge1xuICB0cmFuc2Zvcm0tb3JpZ2luOiBjZW50ZXI7XG59XG5odG1sW2Rpcj1cInJ0bFwiXSAucnRsLWZsaXAge1xuICB0cmFuc2Zvcm06IHNjYWxlWCgtMSk7XG59XG5cbi8qIFJldmVyc2UgY29tbW9uIHRleHQgYWxpZ25tZW50IHV0aWxpdGllcyB1c2VkIGluIGNvbXBvbmVudHMgKi9cbmh0bWxbZGlyPVwicnRsXCJdIC50ZXh0LWxlZnQge1xuICB0ZXh0LWFsaWduOiByaWdodCAhaW1wb3J0YW50O1xufVxuaHRtbFtkaXI9XCJydGxcIl0gLnRleHQtcmlnaHQge1xuICB0ZXh0LWFsaWduOiBsZWZ0ICFpbXBvcnRhbnQ7XG59XG5cbi8qIFJldmVyc2UgZmxvYXQgdXRpbGl0aWVzICovXG5odG1sW2Rpcj1cInJ0bFwiXSAuZmxvYXQtbGVmdCB7XG4gIGZsb2F0OiByaWdodCAhaW1wb3J0YW50O1xufVxuaHRtbFtkaXI9XCJydGxcIl0gLmZsb2F0LXJpZ2h0IHtcbiAgZmxvYXQ6IGxlZnQgIWltcG9ydGFudDtcbn1cblxuLyogUmV2ZXJzZSBtbC1hdXRvICh1c2VkIHRvIHB1c2ggaXRlbXMgdG8gdGhlIGVuZCBvZiBhIGZsZXggcm93KSAqL1xuaHRtbFtkaXI9XCJydGxcIl0gW2NsYXNzfj1cIm1sLWF1dG9cIl0ge1xuICBtYXJnaW4tbGVmdDogMCAhaW1wb3J0YW50O1xuICBtYXJnaW4tcmlnaHQ6IGF1dG8gIWltcG9ydGFudDtcbn1cblxuLyogQ29tbW9uIHNtYWxsIHNwYWNpbmcgZmxpcHMgKG1yLTIgLT4gbWwtMiBpbiBSVEwpLiBBZGQgbW9yZSBhcyB5b3UgZmluZCBuZWVkcy4gKi9cbmh0bWxbZGlyPVwicnRsXCJdIFtjbGFzc349XCJtci0yXCJdIHtcbiAgbWFyZ2luLXJpZ2h0OiAwICFpbXBvcnRhbnQ7XG4gIG1hcmdpbi1sZWZ0OiAwLjVyZW0gIWltcG9ydGFudDtcbn1cbmh0bWxbZGlyPVwicnRsXCJdIFtjbGFzc349XCJtci00XCJdIHtcbiAgbWFyZ2luLXJpZ2h0OiAwICFpbXBvcnRhbnQ7XG4gIG1hcmdpbi1sZWZ0OiAxcmVtICFpbXBvcnRhbnQ7XG59XG5cbi8qIFBhZGRpbmcgZmxpcHMgZm9yIGZyZXF1ZW50bHkgdXNlZCBzaXplcyAqL1xuaHRtbFtkaXI9XCJydGxcIl0gW2NsYXNzfj1cInBsLTJcIl0ge1xuICBwYWRkaW5nLWxlZnQ6IDAgIWltcG9ydGFudDtcbiAgcGFkZGluZy1yaWdodDogMC41cmVtICFpbXBvcnRhbnQ7XG59XG5odG1sW2Rpcj1cInJ0bFwiXSBbY2xhc3N+PVwicHItMlwiXSB7XG4gIHBhZGRpbmctcmlnaHQ6IDAgIWltcG9ydGFudDtcbiAgcGFkZGluZy1sZWZ0OiAwLjVyZW0gIWltcG9ydGFudDtcbn1cbmh0bWxbZGlyPVwicnRsXCJdIFtjbGFzc349XCJwbC04XCJdIHtcbiAgcGFkZGluZy1sZWZ0OiAwICFpbXBvcnRhbnQ7XG4gIHBhZGRpbmctcmlnaHQ6IDJyZW0gIWltcG9ydGFudDtcbn1cbmh0bWxbZGlyPVwicnRsXCJdIFtjbGFzc349XCJwci04XCJdIHtcbiAgcGFkZGluZy1yaWdodDogMCAhaW1wb3J0YW50O1xuICBwYWRkaW5nLWxlZnQ6IDJyZW0gIWltcG9ydGFudDtcbn1cblxuLyogSGVscGVycyB0byBzaG93L2hpZGUgcGVyLWxvY2FsZSBlbGVtZW50czogYWRkIGBydGwtb25seWAgb3IgYGx0ci1vbmx5YCBvbiBlbGVtZW50cyB0aGF0IHNob3VsZCBiZSBsYW5ndWFnZS1zcGVjaWZpYyAqL1xuLnJ0bC1vbmx5IHsgZGlzcGxheTogbm9uZTsgfVxuLmx0ci1vbmx5IHsgZGlzcGxheTogbm9uZTsgfVxuaHRtbFtkaXI9XCJydGxcIl0gLnJ0bC1vbmx5IHsgZGlzcGxheTogaW5pdGlhbDsgfVxuaHRtbFtkaXI9XCJsdHJcIl0gLmx0ci1vbmx5IHsgZGlzcGxheTogaW5pdGlhbDsgfVxuIl19 */
